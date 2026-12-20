@@ -1,0 +1,18 @@
+.tr-user {background:#e8f1ea; border-radius:14px; padding:.7rem 1rem; margin-left:auto;
+  max-width:85%; width:fit-content; color:#1B2430; font-size:15px;}
+.tr-badges {display:flex; gap:.4rem; flex-wrap:wrap; margin:.1rem 0 .6rem}
+.tr-badge {font-size:12px; padding:.15rem .55rem; border-radius:6px; font-weight:500; white-space:nowrap}
+.b-ok {background:#E6F4EA; color:#1E6B34} .b-warn {background:#FFF4DB; color:#8A5A00}
+.b-bad {background:#FDECEC; color:#A12828} .b-info {background:#e7f1eb; color:#126553}
+.b-muted {background:#F1F3F6; color:#5A6472}
+.tr-callout {border:1px solid #F3DFA9; background:#FFFBEF; color:#6E4E00; border-radius:10px;
+  padding:.55rem .8rem; font-size:13px; margin:.5rem 0; line-height:1.5}
+.tr-cards {display:grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap:.6rem; margin:.8rem 0 .4rem}
+.tr-card {border:1px solid #E4E8EF; border-radius:10px; padding:.65rem .8rem; background:#fff; font-size:13px}
+.tr-card .t {display:flex; justify-content:space-between; gap:.5rem; font-weight:600; color:#1B2430; font-size:13.5px}
+.tr-card .t a {color:#126553; text-decoration:none; font-weight:500; font-size:12px; white-space:nowrap}
+.tr-card .p {color:#556070; margin:.15rem 0 .35rem}
+.tr-card .m {display:flex; gap:.35rem; flex-wrap:wrap; align-items:center; color:#596b65; font-size:11.5px}
+.tr-disclaimer {color:#596b65; font-size:12px; margin-top:.3rem}
+.tr-src {border-left:3px solid #126553; padding:.2rem 0 .2rem .8rem; margin:.4rem 0 1rem;
+  white-space:pre-wrap; font-size:13.5px; color:#2A3442; line-height:1.6}
