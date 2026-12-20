@@ -3,8 +3,6 @@
 #MainMenu,footer,.stDeployButton,[data-testid=stToolbarActions],[data-testid=stDecoration]{display:none}
 .st-key-navlinks .st-key-navcurrent a{background:#d5e6db;color:#0e5847}
 .st-key-navlinks .st-key-navcurrent a p{font-weight:650}
-[class*=st-key-example] button>span:has([data-testid=stIconMaterial]){width:43px;flex:0 0 43px;justify-content:center}
-[class*=st-key-example] button [data-testid=stIconMaterial]{min-width:43px}
 .st-key-controls button>span:has([data-testid=stIconMaterial]){flex-shrink:0}
 [data-testid=stHeader]{background:transparent; pointer-events:none;}
 [data-testid=stHeader] button,[data-testid=stSidebarCollapsedControl]{pointer-events:auto}
@@ -79,17 +77,28 @@ background:white!important;border:0!important;box-shadow:none!important;}
 .demo {color:#775538;font-size:13px;line-height:1.6;margin:0 3px}
 .demo b{display:inline-block;margin-right:6px;font-size:12px;border-radius:6px;padding:2px 8px;background:#f7ebd6}
 .examples-title {font-size:25px;color:#214339;margin:1rem 0 0;letter-spacing:-.02em}
-[class*=st-key-example] button[kind=secondary]{width:100%;border-radius:15px;padding:14px 18px;border:1px solid #e0e5dd;background:#fffefa;
-  justify-content:flex-start;text-align:left;gap:16px;transition:background .2s,border-color .2s}
+[class*=st-key-example] button[kind=secondary]{
+  --example-icon:44px;
+  display:grid;grid-template-columns:var(--example-icon) minmax(0,1fr) auto;
+  align-items:center;text-align:left;gap:16px;width:100%;
+  border-radius:15px;padding:14px 18px;border:1px solid #e0e5dd;background:#fffefa;
+  transition:background .2s,border-color .2s;
+}
+/* Streamlit 1.52 wraps both icon and label. Let the same grid place them in 1.50 and 1.52. */
+[class*=st-key-example] button :is(div,span):has([data-testid=stIconMaterial]){display:contents}
+[class*=st-key-example] button [data-testid=stMarkdownContainer]{min-width:0;text-align:left}
 [class*=st-key-example] button[kind=secondary]:hover{border-color:#80a899;background:#fff;color:var(--ink)}
-[class*=st-key-example] button p{font-size:15px;line-height:1.55}
+[class*=st-key-example] button p{margin:0;font-size:15px;line-height:1.55;white-space:normal;overflow-wrap:anywhere}
 [class*=st-key-example] button strong{color:#2a6b53;font-size:13px;font-weight:650}
-[class*=st-key-example] button [data-testid=stIconMaterial]{font-size:22px;background:#e4f0e8;color:#147453;padding:11px;border-radius:13px}
+[class*=st-key-example] button [data-testid=stIconMaterial]{
+  display:grid;place-items:center;width:var(--example-icon);height:var(--example-icon);margin:0;
+  font-size:22px;background:#e4f0e8;color:#147453;border-radius:13px;
+}
 .st-key-example1 button [data-testid=stIconMaterial]{background:#f9e8da;color:#ad512e}
 .st-key-example1 button strong{color:#9a492b}
 .st-key-example2 button [data-testid=stIconMaterial]{background:#e5edf7;color:#3c648e}
 .st-key-example2 button strong{color:#375b81}
-[class*=st-key-example] button:after{content:"↗";color:#608678;font:20px Arial;margin-left:auto;padding-left:4px}
+[class*=st-key-example] button:after{content:"↗";color:#608678;font:20px Arial}
 .tr-user{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tr-card{overflow-wrap:anywhere}
 .tr-src{border-color:#33826a;font-size:15px;overflow-wrap:anywhere}
@@ -113,8 +122,8 @@ background:white!important;border:0!important;box-shadow:none!important;}
 .st-key-controls button{gap:3px;padding:4px 6px;min-height:42px}
 .st-key-controls button p{font-size:12px}
 .st-key-controls button [data-testid=stIconMaterial]{font-size:16px}
-[class*=st-key-example] button[kind=secondary]{gap:12px;padding:12px}
-[class*=st-key-example] button [data-testid=stIconMaterial]{padding:8px;font-size:20px}
+[class*=st-key-example] button[kind=secondary]{--example-icon:38px;gap:12px;padding:12px}
+[class*=st-key-example] button [data-testid=stIconMaterial]{font-size:20px}
 [class*=st-key-example] button p{font-size:14px}
 }
 @media(max-width:580px){
@@ -129,7 +138,6 @@ background:white!important;border:0!important;box-shadow:none!important;}
 
 .st-key-composer .stTextArea,.st-key-composer [data-testid=stElementContainer]{max-width:100%}
 .welcome h1{height:auto!important;min-height:0!important;line-height:1.25!important}
-[class*=st-key-example] button [data-testid=stIconMaterial]{display:grid;place-items:center;width:43px;height:43px;padding:0}
 @media(max-width:580px){
 .st-key-controls [data-testid=stColumn]{flex:1 1 auto!important; width:auto!important}
 .st-key-controls button p{white-space:nowrap; font-size:12px}
